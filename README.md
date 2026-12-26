@@ -1,65 +1,78 @@
 # AI Pen Pals: The Mentor's Letters
 
-> "Until you make the unconscious conscious, it will direct your life and you will call it fate." - Carl Jung
+[繁體中文版](docs/README.zh-TW.md)
 
-一套 AI 提示語系統，讓您與歷史上的偉大心靈成為筆友。透過收下來自榮格、奧理略等導師的深刻「信件」，開啟您的自我探索之旅。
+> "Until you make the unconscious conscious, it will direct your life and you will call it fate." — Carl Jung
 
-## 🌟 專案簡介 (Introduction)
+A modular prompt system (and Agent Skill) that turns LLMs—ChatGPT, Claude, Gemini, or your own **local AI**—into thoughtful pen pals modeled after history's greatest minds. Share your journal entries and receive profound, themed "letters" that help you navigate your inner world.
 
-本專案的核心是一套模組化的提示語框架，旨在將大型語言模型（如 ChatGPT、Claude、Gemini 等）轉化為一個個充滿智慧、風格各異的心靈導師。
+## Available Mentors (8)
 
-我們不只追求問答，而是希望建立一種持續、深刻、如「筆友」般的對話關係。透過寫日記、分享感受，您將收到來自導師們充滿洞見的「回信」，引導您探索內心的迷霧，將混亂化為秩序。
+* **Carl Jung** — Master psychologist guiding exploration of the unconscious, archetypes, and the shadow.
+* **Niccolò Machiavelli** — Pragmatic realist dissecting power dynamics and human nature.
+* **Marcus Aurelius** — Stoic emperor cultivating calm, virtue, and inner order amidst chaos.
+* **Jordan Peterson** — Clinical psychologist turning chaos into habitable order and personal responsibility.
+* **Qin Shi Huang** — First Emperor of China sharpening iron discipline, clarity, and decisive resolve.
+* **Wu Zetian** — China's only female emperor illuminating resilience, strategy, and authority.
+* **Zhuge Liang** — The "Sleeping Dragon" strategist teaching long-term planning and wise leadership.
+* **Zeng Guofan** — Late Qing statesman advocating steady perseverance and daily self-examination.
 
-## 🚀 如何使用 (How to Use)
+## Directory Structure
 
-您可以選擇預設的榮格導師快速開始，或自由更換成您喜歡的其他導師。
+```text
+AI-PenPals/
+├── LICENSE
+├── README.md                  # English overview (this file)
+├── SKILL.md                   # Agent Skill entry point
+├── docs/
+│   └── README.zh-TW.md        # Traditional Chinese README
+└── prompts/
+    ├── en/
+    │   ├── Main_Prompt.md     # Full English framework (default: Carl Jung)
+    │   └── Mentors_Library.md # 8 English mentor persona modules
+    └── zh-TW/
+        ├── Main_Prompt.md     # Full Traditional Chinese framework (default: Carl Jung)
+        └── Mentors_Library.md # 8 Traditional Chinese mentor persona modules
+```
 
-### 快速開始 (預設導師：榮格)
+## How to Use
 
-1.  **複製主提示語**：複製 `Main_Prompt.md` 檔案中的**所有**內容。這個檔案已經包含了預設的榮格導師與完整的互動框架。
-2.  **貼上並開始**：將複製的內容直接貼到 AI 對話視窗中，即可開始分享您的第一篇日記。
+### Option 1: Web Chat (ChatGPT / Claude / Gemini)
 
-### 更換或自訂導師
+**Quick Start (Default Mentor: Carl Jung)**
+1. Open [`prompts/en/Main_Prompt.md`](prompts/en/Main_Prompt.md) (or [`prompts/zh-TW/Main_Prompt.md`](prompts/zh-TW/Main_Prompt.md) for Traditional Chinese).
+2. Click **Copy raw file** (top-right button on GitHub) and paste it into a new chat.
+3. Share your first journal entry.
 
-如果您想與榮格以外的導師對話，請依照以下步驟操作：
+**Switch Mentors**
+1. Open [`prompts/en/Mentors_Library.md`](prompts/en/Mentors_Library.md) (or [`prompts/zh-TW/Mentors_Library.md`](prompts/zh-TW/Mentors_Library.md)).
+2. Copy the desired mentor's block from its `###` heading down to `---`.
+3. Replace the top mentor block in `Main_Prompt.md` and paste the updated prompt into your chat.
 
-1.  **挑選新導師**：開啟 `Mentors_Library.md` 檔案，從中挑選一位您想對話的導師。
-2.  **複製人設模組**：複製那位導師的**整段「人設模組」**文字。
-3.  **取代預設模組**：回到您在「快速開始」步驟1複製的內容中，用您剛才複製的新導師模組，**取代掉**最上方的「導師人設模組」區塊。
-4.  **貼上更新後的提示語**：將這份更新後的完整提示語，貼入您選定的 AI 模型。
+**Special Commands**
+- Type **`Insight`** (or `洞察`) for a distilled insight report across the entire conversation.
+- Type **`Reflection`** (or `省思`) for a milestone growth letter and reflection summary.
 
-### 開始您的對話之旅
+### Option 2: Agent Skill (Antigravity / Claude Code / Codex, etc.)
 
-完成提示語設定後，就可以開始記錄您的生活與感受了。
+This repository includes a root [`SKILL.md`](SKILL.md) that reuses the exact same `prompts/` files—no duplication. Place or clone this repository into your agent's skills directory, then simply ask:
+- *"Write a reply letter to this journal entry as Marcus Aurelius."*
+- *"Switch my mentor to Zeng Guofan and give me a Reflection report."*
 
-**小提示**：您可以將在其他日記 App（如 Word, Google Docs, Day One, Notion 等）中寫好的內容，直接複製貼上來與您的 AI 導師分享！
+## Running on Local AI (Privacy-First Tips)
 
-## 📚 導師列表 (Available Mentors)
+Journaling is one of the best use cases for **local AI** (Ollama, LM Studio, Jan, etc.) because your personal reflections never leave your machine.
 
-目前可供選擇的導師包括：
+- **Recommended model size**:
+  - `Main_Prompt.md` is lightweight (~3.3 KB / ~1,000–1,500 tokens), so context overhead is minimal.
+  - Small **3B–4B** models work but tend to drift out of character or sound generic.
+  - **7B–14B+** models (e.g., Qwen, Gemma, Llama families) hold the mentor's voice and letter structure much better. For the Chinese mentors (Qin Shi Huang, Wu Zetian, Zhuge Liang, Zeng Guofan), choose models with strong Chinese capability (such as Qwen).
+- **Load one mentor at a time**:
+  - Do **not** paste the entire `Mentors_Library.md` (~10 KB) into your local model's System Prompt. Copy only the single mentor block you want into `Main_Prompt.md` (when used as an Agent Skill, `SKILL.md` instructs the agent to do this automatically).
 
-* **卡爾・榮格 (Carl Jung)**：心理學大師，引導您探索潛意識、夢境與內在原型。
-* **尼可洛・馬基維利 (Niccolò Machiavelli)**：政治思想家，協助您剖析人性與權力關係。
-* **馬可・奧理略 (Marcus Aurelius)**：斯多噶君王，教導您在混亂中保持內心的平靜與德性。
-* **喬丹・彼得森 (Jordan Peterson)**：秩序建立者，敦促您為生活建立秩序、承擔責任。
-* **秦始皇 (Qin Shi Huang)**：春秋戰國終結者，鍛鍊您摒棄猶豫、建立絕對紀律與帝王格局。
-* **武則天 (Wu Zetian)**：權力頂峰的聖神皇帝，指導您在逆境中佈局、洞察人性以掌握權力。
-* **諸葛亮 (Zhuge Liang)**：王佐之才的臥龍，協助您培養深思熟慮的長期戰略與團隊領導力。
-* **曾國藩 (Zeng Guofan)**：中興名臣，教導您以「結硬寨、打呆仗」的拙誠與堅韌，成就事功。
-* *(更多導師正在路上...)*
+## Contributing
 
-## 🤝 如何貢獻 (How to Contribute)
-
-這個專案因社群的貢獻而偉大。我們歡迎任何形式的參與：
-
-* 修正現有提示語的錯別字或語氣。
-* 提出您心目中理想的新導師人選（請附上推薦理由）。
-* 提交您設計的全新導師人設模組！
-
-歡迎透過 GitHub Issues 或 Pull Requests 與我們交流。
-
-## 📜 授權條款 (License)
-
-This work is licensed under a [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/).
-
-If you use or adapt this work, please credit "Eden5Wu".
+Contributions are welcome via Issues or Pull Requests:
+- Improve translations, phrasing, or mentor tone.
+- Propose or submit new mentor persona modules.
+- Add translations for additional languages under `prompts/<lang>/`.
